@@ -43,3 +43,7 @@ Introducing "**Unemployment Dash**", the world's *first*¹ Geometry Dash mod tha
    - You might be very bad at Geometry Dash or your boss has no patience for any whimsical games of this kind
    - ""Builds character""
    - The "lore accurate" ending
+
+### Custom Messages ✍️
+
+By default the mod will try to read from a "content.txt" file to randomly select a message to include in the email and this file should be in the same directory as the mod itself. If you'd like to use custom messages create this file if it doesn't exist, then add one message per line.
