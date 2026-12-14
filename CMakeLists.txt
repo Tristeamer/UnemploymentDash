@@ -9,12 +9,9 @@ else()
 endif()
 set(CMAKE_CXX_VISIBILITY_PRESET hidden)
 
-project(JobDestroyer9000 VERSION 1.0.0)
+set(GEODE_TARGET_PLATFORM "Win64")
 
-# this part will need to be changed to point to where your copy of
-# libcurl is installed, sorry :(
-include(C:\\Users\\tris\\vcpkg\\scripts\\buildsystems\\vcpkg.cmake)
-find_package(curl CONFIG REQUIRED)
+project(JobDestroyer9000 VERSION 1.0.0)
 
 file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.cpp)
 add_library(${PROJECT_NAME} SHARED ${SOURCES})
@@ -27,6 +24,29 @@ endif()
 
 add_subdirectory($ENV{GEODE_SDK} ${CMAKE_CURRENT_BINARY_DIR}/geode)
 
-target_link_libraries(${PROJECT_NAME} CURL::libcurl)
-
 setup_geode_mod(${PROJECT_NAME})
+
+CPMAddPackage(
+    NAME curl
+    GITHUB_REPOSITORY curl/curl
+    GIT_TAG curl-8_11_1
+    OPTIONS
+        "BUILD_CURL_EXE OFF"
+        "BUILD_SHARED_LIBS OFF"
+        "BUILD_STATIC_LIBS ON"
+        "BUILD_TESTING OFF"
+        "CURL_USE_SCHANNEL ON"
+        "CURL_USE_OPENSSL OFF"
+        "CURL_USE_LIBPSL OFF"
+        "USE_LIBIDN2 OFF"
+        "USE_WIN32_LDAP OFF"
+        "CURL_DISABLE_LDAP ON"
+        "CURL_ZLIB OFF"
+        "CURL_BROTLI OFF"
+        "CURL_ZSTD OFF"
+        "HAVE__STRDUP ON"
+)
+
+target_compile_definitions(${PROJECT_NAME} PRIVATE CURL_STATICLIB)
+target_link_libraries(${PROJECT_NAME} libcurl)
+target_link_libraries(${PROJECT_NAME} oldnames)

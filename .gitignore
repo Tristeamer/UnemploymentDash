@@ -62,3 +62,21 @@ build-*/
 # CLion
 .idea/
 /cmake-build-*/
+
+# those files that i hate
+CMakeCache.txt
+what.txt
+**/CMakeFiles
+**/Debug
+Makefile
+**_deps
+**/bindings
+**/cmake
+*.cmake
+**/geode
+**/geode-deps
+cmakepresets.json
+compile_commands.json
+vcpkg.json
+vcpkg-configuration.json
+.ccls

@@ -10,7 +10,34 @@
 	"name": "JobDestroyer9000",
 	"version": "v1.0.0",
 	"developer": "tristeamer",
-	"description": "posts reputation-damaging content on LinkedIn every time you die",
+	"description": "A poorly made mod that tries to get you fired everytime you die.",
+    "settings": {
+        "smtp-url-textbox": {
+            "type": "string",
+            "name": "SMTP URL",
+            "default": "smtps://smtp.gmail.com:465"
+        },
+        "email-account-textbox": {
+            "type": "string",
+            "name": "Sender Email",
+            "default": "sender@example.com"
+        },
+        "app-password-textbox": {
+            "type": "string",
+            "name": "App Password",
+            "default": "password"
+        },
+        "email-recipient-textbox": {
+            "type": "string",
+            "name": "Recepient Email",
+            "default": "recipient@example.com"
+        },
+        "safe-mode-bool": {
+            "type": "bool",
+            "name": "Safe Mode",
+            "default": false
+        }
+    },
 	"dependencies": {
 		"geode.node-ids": ">=v1.23.3"
 	}
